@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Livros Disponíveis{% endblock %}
+
+{% block content %}
+<h2>Livros Disponíveis</h2>
+<ul>
+    {% for livro in livros %}
+        <li>
+            <strong>{{ livro.titulo }}</strong> - {{ livro.autor_nome }}<br>
+            Categoria: {{ livro.categoria }}<br>
+            Preço: R${{ livro.preco }}<br>
+            <em>{% if livro.disponivel %}Disponível{% else %}Indisponível{% endif %}</em>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+
